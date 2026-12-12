@@ -11,10 +11,14 @@ button { background: var(--blue); color: var(--white); border: none; padding: 12
 input, textarea { width: 100%; padding: 12px; margin: 8px 0 16px; border: 1px solid #D8DEEA; border-radius: 7px; font-size: 15px; }
 footer { background: var(--navy); color: var(--white); text-align: center; padding: 20px; margin-top: 40px; }
 .hero { background: var(--white); padding: 40px 20px; text-align: center; }
+@page { size: A4; margin: 12mm; }
 @media print {
   header, footer, .hero, button { display: none !important; }
-  body { background: white; }
-  .container { width: 100%; margin: 0; }
+  body { background: white; font-size: 18px; line-height: 1.7; }
+  .container { width: 100%; max-width: 100%; margin: 0; }
   .form-card { display: none !important; }
-  .preview-card { box-shadow: none; margin: 0; border: none; }
+  .preview-card { box-shadow: none; margin: 0; border: none; padding: 10px; width: 100%; }
+  #cvPreview h2 { font-size: 34px; margin-bottom: 10px; }
+  #cvPreview h3 { font-size: 22px; margin-top: 22px; margin-bottom: 8px; border-bottom: 2px solid #101D3A; padding-bottom: 5px; }
+  #cvPreview p { font-size: 18px; margin-bottom: 8px; }
 }
