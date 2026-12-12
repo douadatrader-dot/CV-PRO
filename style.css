@@ -10,4 +10,10 @@ button { background: var(--blue); color: var(--white); border: none; padding: 12
 input, textarea, select { width: 100%; padding: 12px; margin: 8px 0 16px; border: 1px solid #D8DEEA; border-radius: 7px; font-size: 15px; }
 footer { background: var(--navy); color: var(--white); text-align: center; padding: 20px; margin-top: 40px; }
 @media (max-width: 600px) { .container { width: 94%; } }
-@media print { header, .hero { display: none; } body { background: white; } }
+@media print {
+  body { background: white; }
+  header, footer, button, .hero { display: none !important; }
+  .container { width: 100%; margin: 0; }
+  .card:first-of-type { display: none !important; }
+  .card { box-shadow: none; margin: 0; border: none; }
+}
