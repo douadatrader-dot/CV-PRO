@@ -92,3 +92,10 @@ footer {
     width: 94%;
   }
 }
+@media print {
+  header, .hero, .form-card, footer, button,
+  .preview-card > h2 { display: none !important; }
+  body { background: white; }
+  .container { display: block; }
+  #cvPreview { padding: 20px; }
+}
