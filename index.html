@@ -1,75 +1,54 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CV PRO - Créez votre CV professionnel facilement.">
-  <title>CV PRO - Votre avenir commence ici</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV PRO - Creez votre CV</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-  <header>
-    <div class="logo">CV <span>PRO</span></div>
-    <button id="languageBtn">English</button>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Créez votre CV professionnel facilement</h1>
-      <p>Votre avenir professionnel commence ici.</p>
-      <button onclick="document.getElementById('cvForm').scrollIntoView()">
-        Créer mon CV
-      </button>
-    </section>
-
-    <section class="container">
-      <div class="form-card">
-        <h2>Mes informations</h2>
-
-        <form id="cvForm">
-          <label>Nom complet</label>
-          <input id="name" type="text" placeholder="Votre nom complet" required>
-
-          <label>Profession recherchée</label>
-          <input id="job" type="text" placeholder="Ex : Comptable">
-
-          <label>Email</label>
-          <input id="email" type="email" placeholder="Votre email">
-
-          <label>Téléphone</label>
-          <input id="phone" type="tel" placeholder="+237">
-
-          <label>Formation</label>
-          <textarea id="education" placeholder="Vos diplômes et formations"></textarea>
-
-          <label>Expérience professionnelle</label>
-          <textarea id="experience" placeholder="Vos expériences"></textarea>
-
-          <label>Compétences</label>
-          <textarea id="skills" placeholder="Vos compétences"></textarea>
-
-          <button type="submit">Générer mon CV</button>
-        </form>
-      </div>
-
-      <div class="preview-card">
-        <h2>Aperçu de mon CV</h2>
-        <div id="cvPreview">
-          <h2>Votre nom apparaîtra ici</h2>
-          <p>Votre CV sera affiché ici.</p>
-        </div>
-        <button onclick="window.print()">Imprimer mon CV</button>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 CV PRO - Tous droits réservés.</p>
-  </footer>
-
-  <script src="script.js"></script>
+<header>
+<div class="logo">CV<span>PRO</span></div>
+<button id="langBtn">English</button>
+</header>
+<main>
+<section class="hero">
+<h1>Creez facilement votre CV professionnel</h1>
+<p>Votre avenir professionnel commence ici.</p>
+<button onclick="document.getElementById('cvForm').scrollIntoView()">Creer mon CV</button>
+</section>
+<section class="container">
+<div class="form-card">
+<h2>Mes informations</h2>
+<form id="cvForm">
+<label>Nom complet</label>
+<input id="name" type="text" placeholder="Ousmane Daoudi">
+<label>Profession recherchee</label>
+<input id="job" type="text" placeholder="Comptable">
+<label>Email</label>
+<input id="email" type="email" placeholder="email@exemple.com">
+<label>Telephone</label>
+<input id="phone" type="text" placeholder="+237 6XX XX XX XX">
+<label>Formation</label>
+<textarea id="education" placeholder="BEPC technique..."></textarea>
+<label>Experience professionnelle</label>
+<textarea id="experience" placeholder="Technicien en batiment..."></textarea>
+<label>Competences</label>
+<textarea id="skills" placeholder="Excel, Comptabilite..."></textarea>
+<button type="submit">Generer mon CV</button>
+</form>
+</div>
+<div class="preview-card">
+<h2>Apercu de mon CV</h2>
+<div id="cvPreview">
+<h2>Votre nom apparaitra ici</h2>
+<p>Votre CV sera affiche ici</p>
+</div>
+<button onclick="window.print()">Imprimer mon CV</button>
+</div>
+</section>
+</main>
+<footer><p>© 2026 CV PRO - Tous droits reserves</p></footer>
+<script src="script.js"></script>
 </body>
 </html>
