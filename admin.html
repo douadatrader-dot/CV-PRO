@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV PRO - Administration</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080f20;
+  color: white;
+}
+
+header {
+  background: #101d3a;
+  padding: 20px;
+  border-bottom: 1px solid #20345b;
+}
+
+.logo {
+  color: #2785ff;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+header p {
+  color: #a8b6d1;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+.subtitle {
+  color: #91a2c2;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.card {
+  background: #111d36;
+  border: 1px solid #20345b;
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.card p {
+  color: #9cabc7;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 25px;
+  color: white;
+}
+
+.blue {
+  color: #328aff !important;
+}
+
+.green {
+  color: #35d69a !important;
+}
+
+.section {
+  margin-top: 27px;
+}
+
+.section-title {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.chart-card {
+  background: #111d36;
+  border: 1px solid #20345b;
+  border-radius: 13px;
+  padding: 17px;
+}
+
+.chart-card p {
+  color: #9cabc7;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.module {
+  background: #111d36;
+  border: 1px solid #20345b;
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.module .emoji {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.module h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.module p {
+  color: #9cabc7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+th, td {
+  padding: 13px 8px;
+  border-bottom: 1px solid #263755;
+  text-align: left;
+}
+
+th {
+  color: #91a2c2;
+}
+
+.status {
+  color: #35d69a;
+}
+
+.notice {
+  color: #91a2c2;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #647795;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .modules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CV PRO</div>
+  <p>ESPACE ADMINISTRATEUR | Gestion de votre activité</p>
+</header>
+
+<div class="container">
+
+  <h2>Bonjour, Administrateur 👋</h2>
+  <p class="subtitle">Voici le résumé de votre activité CV PRO.</p>
+
+  <div class="stats">
+
+    <div class="card">
+      <p>💰 Revenus totaux</p>
+      <h3 class="green">0 FCFA</h3>
+    </div>
+
+    <div class="card">
+      <p>📄 CV créés</p>
+      <h3>0</h3>
+    </div>
+
+    <div class="card">
+      <p>💳 Paiements reçus</p>
+      <h3 class="blue">0</h3>
+    </div>
+
+    <div class="card">
+      <p>👥 Clients</p>
+      <h3>0</h3>
+    </div>
+
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">📈 Évolution de l'activité</h3>
+
+    <div class="chart-card">
+      <p>Revenus et ventes sur les 7 derniers jours</p>
+
+      <svg class="chart" viewBox="0 0 340 180"
+           xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1769e8" stop-opacity=".4"/>
+            <stop offset="100%" stop-color="#1769e8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <g stroke="#293957" stroke-width="1">
+          <path d="M30 20 H330"/>
+          <path d="M30 60 H330"/>
+          <path d="M30 100 H330"/>
+          <path d="M30 140 H330"/>
+        </g>
+
+        <path d="M30 135
+                 C65 125 65 105 100 115
+                 S145 65 175 85
+                 S220 35 245 60
+                 S290 20 330 30
+                 L330 145 L30 145 Z"
+              fill="url(#area)"/>
+
+        <path d="M30 135
+                 C65 125 65 105 100 115
+                 S145 65 175 85
+                 S220 35 245 60
+                 S290 20 330 30"
+              fill="none" stroke="#2785ff"
+              stroke-width="3" stroke-linecap="round"/>
+
+        <g fill="#2785ff">
+          <circle cx="30" cy="135" r="4"/>
+          <circle cx="100" cy="115" r="4"/>
+          <circle cx="175" cy="85" r="4"/>
+          <circle cx="245" cy="60" r="4"/>
+          <circle cx="330" cy="30" r="4"/>
+        </g>
+
+        <g fill="#91a2c2" font-size="10">
+          <text x="30" y="165">Lun</text>
+          <text x="80" y="165">Mar</text>
+          <text x="135" y="165">Mer</text>
+          <text x="190" y="165">Jeu</text>
+          <text x="245" y="165">Ven</text>
+          <text x="300" y="165">Sam</text>
+        </g>
+      </svg>
+
+      <p class="notice">Courbe illustrative : elle sera reliée aux ventes réelles ultérieurement.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">⚙️ Modules de gestion</h3>
+
+    <div class="modules">
+
+      <div class="module">
+        <div class="emoji">📋</div>
+        <h3>Module de travail</h3>
+        <p>Suivre les CV créés, les commandes et les travaux en cours.</p>
+      </div>
+
+      <div class="module">
+        <div class="emoji">💳</div>
+        <h3>Module de paiement</h3>
+        <p>Suivre les transactions, les paiements et les revenus.</p>
+      </div>
+
+      <div class="module">
+        <div class="emoji">👥</div>
+        <h3>Gestion des clients</h3>
+        <p>Consulter les commandes et les informations des clients.</p>
+      </div>
+
+      <div class="module">
+        <div class="emoji">📊</div>
+        <h3>Statistiques</h3>
+        <p>Analyser les ventes et la croissance de CV PRO.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">💰 Dernières transactions</h3>
+
+    <div class="chart-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Montant</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Aucune</td>
+            <td>0 FCFA</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="notice">Les transactions réelles apparaîtront après connexion au système de paiement.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  CV PRO © 2026 - Administration
+</footer>
+
+</body>
+</html>
