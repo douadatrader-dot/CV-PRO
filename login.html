@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion Admin - CV PRO</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080f20;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.box {
+  background: #101d3a;
+  padding: 30px;
+  border-radius: 15px;
+  width: 85%;
+  max-width: 350px;
+  text-align: center;
+}
+h2 { color: #1769e8; }
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: none;
+}
+button {
+  width: 100%;
+  padding: 13px;
+  background: #1769e8;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+}
+#message { color: #ff7777; }
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2>CV PRO</h2>
+  <h3>Administration</h3>
+
+  <input type="password" id="password"
+  placeholder="Mot de passe administrateur">
+
+  <button onclick="connexion()">Se connecter</button>
+
+  <p id="message"></p>
+</div>
+
+<script>
+function connexion() {
+  const motDePasse = document.getElementById("password").value;
+
+  if (motDePasse === "CVPRO2026") {
+    sessionStorage.setItem("adminConnecte", "oui");
+    window.location.href = "admin.html";
+  } else {
+    document.getElementById("message").textContent =
+      "Mot de passe incorrect.";
+  }
+}
+</script>
+</body>
+</html>
