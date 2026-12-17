@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV PRO – Admin</title>
+<style>
+:root{--bg:#050d24;--card:#0f2252;--card2:#14306f;--line:#1c3a80;--text:#fff;--mut:#8fa3d6;--acc:#2f7bff;--ok:#22c55e;--warn-bg:#4a3410;--warn:#f5b53c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#eef3ff;--card:#fff;--card2:#e3ebff;--line:#c9d6f5;--text:#0b1a3d;--mut:#51628f;--warn-bg:#fff3d6;--warn:#8a5a00}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,"Segoe UI",system-ui,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.9rem;line-height:1}h1 span{color:var(--acc)}
+header small{color:var(--mut);font-size:1rem}
+.av{width:44px;height:44px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:700;border:0;color:var(--text);font-size:1.1rem}
+main{padding:16px 16px 110px;max-width:640px;margin:0 auto}
+.note{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:12px;padding:10px 14px;font-size:.9rem;margin-bottom:18px}
+h2{margin:0;font-size:1.8rem}.sub{color:var(--mut);margin:4px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:1.3rem;margin-bottom:10px}
+.lbl{color:var(--mut);font-size:1rem}
+.val{font-size:2rem;font-weight:700;margin:2px 0;white-space:nowrap}.val small{font-size:.9rem;font-weight:500;margin-left:4px}
+.up{color:var(--ok);font-weight:600;font-size:.95rem}
+.chart{margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.row h3{margin:0;font-size:1.2rem}
+select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.95rem}
+svg{width:100%;height:auto;display:block}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}.list b{display:block}.list span{color:var(--mut);font-size:.85rem}
+.tag{font-size:.8rem;border-radius:999px;padding:3px 10px;align-self:center;white-space:nowrap}
+.paid{background:#0f3a24;color:var(--ok)}.wait{background:var(--warn-bg);color:var(--warn)}
+.set{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.sw{appearance:none;width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;border:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--acc)}.sw[aria-checked="true"]::after{transform:translateX(20px)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:9}
+nav button{flex:1;background:none;border:0;color:var(--mut);border-radius:16px;padding:8px 4px;font:inherit;font-size:.95rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:1.7rem}
+nav button[aria-selected="true"]{background:var(--acc);color:#fff}
+section[hidden]{display:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.locked header,body.locked main,body.locked nav{display:none}
+#login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+body.locked #login{display:flex}
+.lbox{width:100%;max-width:380px}
+.lbox h1{font-size:2.2rem;margin-bottom:6px}
+.lbox p{color:var(--mut);margin:0 0 22px}
+.lbox label{display:block;color:var(--mut);font-size:.9rem;margin:14px 0 6px}
+.lbox input{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:1rem}
+.btn{width:100%;margin-top:22px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;font-size:1.05rem;font-weight:600;cursor:pointer}
+.btn.out{background:var(--card2);margin-top:0;width:auto;padding:10px 16px;font-size:.95rem}
+.err{color:#ff6b6b;min-height:1.4em;margin-top:14px;font-size:.95rem}
+</style>
+</head>
+<body class="locked">
+<div id="login"><div class="lbox">
+  <h1>CV <span>PRO</span></h1><p>Connexion administrateur</p>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+  <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="btn" id="go">Se connecter</button>
+  <div class="err" id="err" role="alert"></div>
+</div></div>
+<header>
+  <div><h1>CV <span>PRO</span></h1><small>Admin Dashboard</small></div>
+  <button class="av" id="avatar" aria-label="Profil">O</button>
+</header>
+
+<main>
+<section id="accueil">
+  <div class="note">Données d’exemple. Vos vrais chiffres arriveront à l’étape suivante.</div>
+  <h2>Bonjour Ousmane 👋</h2>
+  <p class="sub">Voici un aperçu de votre activité.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🛒</div><div class="lbl">Commandes</div><div class="val" id="k1">12</div><div class="up">▲ +20%</div></div>
+    <div class="card"><div class="ic">💰</div><div class="lbl">Recettes</div><div class="val"><span id="k2">18 000</span><small>FCFA</small></div><div class="up">▲ +20%</div></div>
+    <div class="card"><div class="ic">💳</div><div class="lbl">Paiements</div><div class="val" id="k3">10</div><div class="up">▲ +25%</div></div>
+    <div class="card"><div class="ic">📄</div><div class="lbl">CV générés</div><div class="val" id="k4">10</div><div class="up">▲ +17%</div></div>
+  </div>
+  <div class="card chart">
+    <div class="row"><h3>Évolution des ventes</h3>
+      <select id="range" aria-label="Période"><option value="7">7 derniers jours</option><option value="14">14 derniers jours</option><option value="30">30 derniers jours</option></select></div>
+    <svg id="chart" viewBox="0 0 320 180" role="img" aria-label="Courbe des ventes"></svg>
+  </div>
+</section>
+
+<section id="ventes" hidden>
+  <h2>Ventes</h2><p class="sub">Dernières commandes de CV.</p>
+  <div class="card"><ul class="list" id="orders"></ul></div>
+</section>
+
+<section id="paiements" hidden>
+  <h2>Paiements</h2><p class="sub">Suivi des règlements reçus.</p>
+  <div class="card"><ul class="list" id="pays"></ul></div>
+</section>
+
+<section id="parametres" hidden>
+  <h2>Paramètres</h2><p class="sub">Réglez l’application à votre goût.</p>
+  <div class="card">
+    <div class="set"><div><b>Thème clair</b><br><span class="lbl">Basculer l’affichage</span></div><button class="sw" id="swTheme" role="switch" aria-checked="false" aria-label="Thème clair"></button></div>
+    <div class="set"><div><b>Alertes de commande</b><br><span class="lbl">Notifier à chaque nouvelle commande</span></div><button class="sw" id="swAlert" role="switch" aria-checked="true" aria-label="Alertes de commande"></button></div>
+    <div class="set"><div><b>Session</b><br><span class="lbl" id="who">Connecté</span></div><button class="btn out" id="logout">Se déconnecter</button></div>
+    <div class="set"><div><b>Devise</b><br><span class="lbl">Montants affichés en FCFA</span></div></div>
+  </div>
+</section>
+</main>
+
+<nav role="tablist">
+  <button role="tab" data-t="accueil" aria-selected="true"><span>🏠</span>Accueil</button>
+  <button role="tab" data-t="ventes" aria-selected="false"><span>📊</span>Ventes</button>
+  <button role="tab" data-t="paiements" aria-selected="false"><span>💳</span>Paiements</button>
+  <button role="tab" data-t="parametres" aria-selected="false"><span>⚙️</span>Paramètres</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+var SUPABASE_URL="https://pmhivtdkfentpylpwnyr.supabase.co";
+var SUPABASE_ANON_KEY="sb_publishable_62xxAfEiRWXiOxNHpLjzZw_6KurokSS";
+var ADMIN_EMAIL="daoudiousmane1@gmail.com";
+var $=function(id){return document.getElementById(id)};
+function lock(msg){document.body.classList.add("locked");$("err").textContent=msg||""}
+function unlock(email){document.body.classList.remove("locked");$("who").textContent="Connecté : "+email}
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+var check=function(session){
+  if(session&&session.user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){unlock(session.user.email)}
+  else if(session){sb.auth.signOut();lock("Ce compte n’a pas accès à l’administration.")}
+  else lock("");
+};
+sb.auth.getSession().then(function(r){check(r.data.session)});
+sb.auth.onAuthStateChange(function(_e,session){check(session)});
+$("go").onclick=function(){
+  $("err").textContent="";$("go").disabled=true;
+  sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){
+    $("go").disabled=false;
+    if(r.error)$("err").textContent="Email ou mot de passe incorrect.";
+  }).catch(function(){$("go").disabled=false;$("err").textContent="Connexion impossible. Vérifie ta connexion internet."});
+};
+$("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+$("logout").onclick=function(){sb.auth.signOut()};
+</script>
