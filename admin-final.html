@@ -1,146 +1,410 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CV PRO – Admin</title>
+<title>CV PRO - Administration</title>
 <style>
-:root{--bg:#050d24;--card:#0f2252;--card2:#14306f;--line:#1c3a80;--text:#fff;--mut:#8fa3d6;--acc:#2f7bff;--ok:#22c55e;--warn-bg:#4a3410;--warn:#f5b53c;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="light"]{--bg:#eef3ff;--card:#fff;--card2:#e3ebff;--line:#c9d6f5;--text:#0b1a3d;--mut:#51628f;--warn-bg:#fff3d6;--warn:#8a5a00}
+:root{
+ --bg:#071329;--card:#102344;--line:#20395e;
+ --text:#f5f7ff;--mut:#9aabc5;--blue:#3984ff;
+ --green:#27c786;--orange:#f2ad42;
+}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,"Segoe UI",system-ui,sans-serif;min-height:100%}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:1.9rem;line-height:1}h1 span{color:var(--acc)}
-header small{color:var(--mut);font-size:1rem}
-.av{width:44px;height:44px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:700;border:0;color:var(--text);font-size:1.1rem}
-main{padding:16px 16px 110px;max-width:640px;margin:0 auto}
-.note{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:12px;padding:10px 14px;font-size:.9rem;margin-bottom:18px}
-h2{margin:0;font-size:1.8rem}.sub{color:var(--mut);margin:4px 0 18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.ic{width:42px;height:42px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:1.3rem;margin-bottom:10px}
-.lbl{color:var(--mut);font-size:1rem}
-.val{font-size:2rem;font-weight:700;margin:2px 0;white-space:nowrap}.val small{font-size:.9rem;font-weight:500;margin-left:4px}
-.up{color:var(--ok);font-weight:600;font-size:.95rem}
-.chart{margin-top:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.row h3{margin:0;font-size:1.2rem}
-select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.95rem}
-svg{width:100%;height:auto;display:block}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.list li:last-child{border:0}.list b{display:block}.list span{color:var(--mut);font-size:.85rem}
-.tag{font-size:.8rem;border-radius:999px;padding:3px 10px;align-self:center;white-space:nowrap}
-.paid{background:#0f3a24;color:var(--ok)}.wait{background:var(--warn-bg);color:var(--warn)}
-.set{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.set:last-child{border:0}
-.sw{appearance:none;width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;border:0;transition:background .2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw[aria-checked="true"]{background:var(--acc)}.sw[aria-checked="true"]::after{transform:translateX(20px)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:9}
-nav button{flex:1;background:none;border:0;color:var(--mut);border-radius:16px;padding:8px 4px;font:inherit;font-size:.95rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-nav button span{font-size:1.7rem}
-nav button[aria-selected="true"]{background:var(--acc);color:#fff}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;padding-bottom:85px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);
+ padding:16px;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:var(--blue)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--blue);
+ display:grid;place-items:center;font-weight:bold}
+main{max-width:650px;margin:auto;padding:18px}
+h2{font-size:23px;margin:10px 0}
+.sub{color:var(--mut);font-size:14px;margin-bottom:20px}
+.notice{background:#372d16;color:#ffd17c;padding:12px;
+ border-radius:10px;margin-bottom:15px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);
+ border-radius:15px;padding:15px;margin-bottom:13px;min-width:0}
+.icon{font-size:22px;margin-bottom:9px}
+.label{font-size:13px;color:var(--mut)}
+.value{font-size:23px;font-weight:bold;margin:7px 0;overflow-wrap:anywhere}
+.value small{font-size:11px;color:var(--mut)}
+.green{color:var(--green)}
+.orange{color:var(--orange)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+select{background:#19345d;color:white;border:1px solid var(--line);
+ padding:9px;border-radius:9px;max-width:145px}
+.chart{width:100%;height:auto;display:block;margin-top:12px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:13px 0;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.list li:last-child{border:0}
+.list small{display:block;color:var(--mut);margin-top:5px}
+.tag{padding:5px 8px;border-radius:20px;font-size:11px;
+ white-space:nowrap;height:max-content}
+.paid{background:#123d32;color:#4ee0a4}
+.wait{background:#493716;color:#ffd17c}
+.error{color:#ff8888;font-size:13px;margin:10px 0}
+.empty{color:var(--mut);text-align:center;padding:22px 5px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;
+ background:#09172d;border-top:1px solid var(--line);
+ display:flex;padding:8px 3px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--mut);
+ font-size:11px;padding:7px 2px;cursor:pointer}
+nav button span{display:block;font-size:20px;margin-bottom:4px}
+nav button.active{color:#66a1ff}
 section[hidden]{display:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-body.locked header,body.locked main,body.locked nav{display:none}
-#login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+button{cursor:pointer}
+#login{display:none;min-height:100vh;align-items:center;
+ justify-content:center;padding:25px}
 body.locked #login{display:flex}
-.lbox{width:100%;max-width:380px}
-.lbox h1{font-size:2.2rem;margin-bottom:6px}
-.lbox p{color:var(--mut);margin:0 0 22px}
-.lbox label{display:block;color:var(--mut);font-size:.9rem;margin:14px 0 6px}
-.lbox input{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:1rem}
-.btn{width:100%;margin-top:22px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;font-size:1.05rem;font-weight:600;cursor:pointer}
-.btn.out{background:var(--card2);margin-top:0;width:auto;padding:10px 16px;font-size:.95rem}
-.err{color:#ff6b6b;min-height:1.4em;margin-top:14px;font-size:.95rem}
+body.locked header,body.locked main,body.locked nav{display:none}
+.loginbox{width:100%;max-width:380px}
+.loginbox input{width:100%;padding:14px;margin:7px 0 15px;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:10px;color:white;font-size:16px}
+.loginbox label{color:var(--mut);font-size:14px}
+.primary{width:100%;padding:14px;border:0;border-radius:10px;
+ background:var(--blue);color:white;font-weight:bold;font-size:15px}
 </style>
 </head>
 <body class="locked">
-<div id="login"><div class="lbox">
-  <h1>CV <span>PRO</span></h1><p>Connexion administrateur</p>
-  <label for="em">Email</label><input id="em" type="email" autocomplete="username">
-  <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
-  <button class="btn" id="go">Se connecter</button>
-  <div class="err" id="err" role="alert"></div>
-</div></div>
+
+<div id="login">
+ <div class="loginbox">
+  <div class="logo">CV <span>PRO</span></div>
+  <p class="sub">Espace administrateur</p>
+  <label>Email</label>
+  <input id="email" type="email" autocomplete="username">
+  <label>Mot de passe</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <button class="primary" id="loginBtn">Se connecter</button>
+  <p id="loginError" class="error"></p>
+ </div>
+</div>
+
 <header>
-  <div><h1>CV <span>PRO</span></h1><small>Admin Dashboard</small></div>
-  <button class="av" id="avatar" aria-label="Profil">O</button>
+ <div>
+  <div class="logo">CV <span>PRO</span></div>
+  <small style="color:var(--mut)">Administration</small>
+ </div>
+ <div class="avatar">O</div>
 </header>
 
 <main>
+
 <section id="accueil">
-  <div class="note">Données d’exemple. Vos vrais chiffres arriveront à l’étape suivante.</div>
-  <h2>Bonjour Ousmane 👋</h2>
-  <p class="sub">Voici un aperçu de votre activité.</p>
-  <div class="grid">
-    <div class="card"><div class="ic">🛒</div><div class="lbl">Commandes</div><div class="val" id="k1">12</div><div class="up">▲ +20%</div></div>
-    <div class="card"><div class="ic">💰</div><div class="lbl">Recettes</div><div class="val"><span id="k2">18 000</span><small>FCFA</small></div><div class="up">▲ +20%</div></div>
-    <div class="card"><div class="ic">💳</div><div class="lbl">Paiements</div><div class="val" id="k3">10</div><div class="up">▲ +25%</div></div>
-    <div class="card"><div class="ic">📄</div><div class="lbl">CV générés</div><div class="val" id="k4">10</div><div class="up">▲ +17%</div></div>
+ <h2>Bonjour Ousmane 👋</h2>
+ <p class="sub">Voici les performances de CV PRO.</p>
+
+ <div id="message" class="notice">Chargement des données...</div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="icon">🛒</div>
+   <div class="label">Commandes</div>
+   <div class="value" id="ordersCount">0</div>
+   <div class="label">Total enregistré</div>
   </div>
-  <div class="card chart">
-    <div class="row"><h3>Évolution des ventes</h3>
-      <select id="range" aria-label="Période"><option value="7">7 derniers jours</option><option value="14">14 derniers jours</option><option value="30">30 derniers jours</option></select></div>
-    <svg id="chart" viewBox="0 0 320 180" role="img" aria-label="Courbe des ventes"></svg>
+  <div class="card">
+   <div class="icon">💰</div>
+   <div class="label">Recettes encaissées</div>
+   <div class="value" id="revenue">0</div>
+   <small>FCFA</small>
   </div>
+  <div class="card">
+   <div class="icon">💳</div>
+   <div class="label">Paiements confirmés</div>
+   <div class="value" id="paidCount">0</div>
+  </div>
+  <div class="card">
+   <div class="icon">📄</div>
+   <div class="label">CV générés</div>
+   <div class="value" id="cvCount">0</div>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <div class="row">
+   <strong>Évolution des ventes</strong>
+   <select id="period">
+    <option value="7">7 jours</option>
+    <option value="14">14 jours</option>
+    <option value="30">30 jours</option>
+   </select>
+  </div>
+  <div id="chartInfo" class="label" style="margin-top:12px">
+   Recettes journalières en FCFA
+  </div>
+  <svg id="chart" viewBox="0 0 340 175" class="chart"
+       role="img" aria-label="Graphique des ventes">
+  </svg>
+ </div>
+
+ <div class="card">
+  <strong>Dernières commandes</strong>
+  <ul class="list" id="recent"></ul>
+ </div>
 </section>
 
 <section id="ventes" hidden>
-  <h2>Ventes</h2><p class="sub">Dernières commandes de CV.</p>
-  <div class="card"><ul class="list" id="orders"></ul></div>
+ <h2>Commandes</h2>
+ <p class="sub">Toutes les commandes enregistrées.</p>
+ <div class="card">
+  <ul class="list" id="ordersList"></ul>
+ </div>
 </section>
 
 <section id="paiements" hidden>
-  <h2>Paiements</h2><p class="sub">Suivi des règlements reçus.</p>
-  <div class="card"><ul class="list" id="pays"></ul></div>
+ <h2>Paiements</h2>
+ <p class="sub">Suivi des règlements clients.</p>
+ <div class="grid">
+  <div class="card">
+   <div class="label">Orange Money</div>
+   <div class="value" id="orangeCount">0</div>
+   <small>Transactions confirmées</small>
+  </div>
+  <div class="card">
+   <div class="label">MTN Mobile Money</div>
+   <div class="value" id="mtnCount">0</div>
+   <small>Transactions confirmées</small>
+  </div>
+ </div>
+ <div class="card">
+  <strong>Historique des paiements</strong>
+  <ul class="list" id="paymentsList"></ul>
+ </div>
+</section>
+
+<section id="caisse" hidden>
+ <h2>Ma caisse</h2>
+ <p class="sub">Résumé des recettes de CV PRO.</p>
+ <div class="card">
+  <div class="label">Total encaissé</div>
+  <div class="value green" id="cashTotal">0 FCFA</div>
+  <hr style="border-color:var(--line)">
+  <div class="label">Paiements en attente</div>
+  <div class="value orange" id="pendingTotal">0 FCFA</div>
+ </div>
 </section>
 
 <section id="parametres" hidden>
-  <h2>Paramètres</h2><p class="sub">Réglez l’application à votre goût.</p>
-  <div class="card">
-    <div class="set"><div><b>Thème clair</b><br><span class="lbl">Basculer l’affichage</span></div><button class="sw" id="swTheme" role="switch" aria-checked="false" aria-label="Thème clair"></button></div>
-    <div class="set"><div><b>Alertes de commande</b><br><span class="lbl">Notifier à chaque nouvelle commande</span></div><button class="sw" id="swAlert" role="switch" aria-checked="true" aria-label="Alertes de commande"></button></div>
-    <div class="set"><div><b>Session</b><br><span class="lbl" id="who">Connecté</span></div><button class="btn out" id="logout">Se déconnecter</button></div>
-    <div class="set"><div><b>Devise</b><br><span class="lbl">Montants affichés en FCFA</span></div></div>
-  </div>
+ <h2>Paramètres</h2>
+ <p class="sub">Gestion de ton espace administrateur.</p>
+ <div class="card">
+  <p><b>Administrateur</b></p>
+  <p class="label">Ousmane</p>
+  <p><b>Email</b></p>
+  <p class="label" id="adminEmail"></p>
+  <hr style="border-color:var(--line)">
+  <p class="label">Devise : FCFA</p>
+  <button class="primary" id="logout">Se déconnecter</button>
+ </div>
 </section>
+
 </main>
 
-<nav role="tablist">
-  <button role="tab" data-t="accueil" aria-selected="true"><span>🏠</span>Accueil</button>
-  <button role="tab" data-t="ventes" aria-selected="false"><span>📊</span>Ventes</button>
-  <button role="tab" data-t="paiements" aria-selected="false"><span>💳</span>Paiements</button>
-  <button role="tab" data-t="parametres" aria-selected="false"><span>⚙️</span>Paramètres</button>
+<nav>
+ <button class="active" data-page="accueil"><span>⌂</span>Accueil</button>
+ <button data-page="ventes"><span>📊</span>Commandes</button>
+ <button data-page="paiements"><span>💳</span>Paiements</button>
+ <button data-page="caisse"><span>💰</span>Caisse</button>
+ <button data-page="parametres"><span>⚙</span>Profil</button>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-var SUPABASE_URL="https://pmhivtdkfentpylpwnyr.supabase.co";
-var SUPABASE_ANON_KEY="sb_publishable_62xxAfEiRWXiOxNHpLjzZw_6KurokSS";
-var ADMIN_EMAIL="daoudiousmane1@gmail.com";
-var $=function(id){return document.getElementById(id)};
-function lock(msg){document.body.classList.add("locked");$("err").textContent=msg||""}
-function unlock(email){document.body.classList.remove("locked");$("who").textContent="Connecté : "+email}
-var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-var check=function(session){
-  if(session&&session.user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){unlock(session.user.email)}
-  else if(session){sb.auth.signOut();lock("Ce compte n’a pas accès à l’administration.")}
-  else lock("");
+/* CONFIGURATION */
+const SUPABASE_URL="https://pmhivtdkfentpylpwnyr.supabase.co";
+const SUPABASE_KEY="sb_publishable_62xxAfEiRWXiOxNHpLjzZw_6KurokSS";
+const ADMIN_EMAIL="daoudiousmane1@gmail.com";
+const TABLE="Commande";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let allOrders=[];
+
+function money(n){
+ return Math.round(Number(n)||0).toLocaleString("fr-FR");
+}
+function field(o,names){
+ for(const n of names){
+  if(o[n]!==undefined && o[n]!==null && o[n]!=="") return o[n];
+ }
+ return "";
+}
+function isPaid(o){
+ const s=String(field(o,["Statut","statut","status"])).toLowerCase();
+ return ["payé","paye","paid","confirmé","confirme","success","completed"].includes(s);
+}
+function method(o){
+ return String(field(o,["moyen_paiement","Moyen_paiement","methode_paiement","payment_method"])).toLowerCase();
+}
+function dateOf(o){
+ const d=new Date(field(o,["created_at","date_creation","date de création"]));
+ return isNaN(d)?null:d;
+}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+/* NAVIGATION */
+document.querySelectorAll("nav button").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+  $(b.dataset.page).hidden=false;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+ };
+});
+
+/* AUTHENTIFICATION */
+function lock(message=""){
+ document.body.classList.add("locked");
+ $("loginError").textContent=message;
+}
+function unlock(email){
+ document.body.classList.remove("locked");
+ $("adminEmail").textContent=email;
+ loadData();
+}
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error){lock("Impossible de vérifier la session.");return;}
+ const session=data.session;
+ if(session && session.user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+  unlock(session.user.email);
+ }else{
+  if(session) await db.auth.signOut();
+  lock();
+ }
+}
+db.auth.onAuthStateChange((_event,session)=>{
+ if(session && session.user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+  document.body.classList.remove("locked");
+  $("adminEmail").textContent=session.user.email;
+ }else{
+  lock();
+ }
+});
+$("loginBtn").onclick=async()=>{
+ $("loginError").textContent="";
+ $("loginBtn").disabled=true;
+ const {error}=await db.auth.signInWithPassword({
+  email:$("email").value.trim(),
+  password:$("password").value
+ });
+ $("loginBtn").disabled=false;
+ if(error) $("loginError").textContent="Connexion impossible. Vérifie tes identifiants.";
 };
-sb.auth.getSession().then(function(r){check(r.data.session)});
-sb.auth.onAuthStateChange(function(_e,session){check(session)});
-$("go").onclick=function(){
-  $("err").textContent="";$("go").disabled=true;
-  sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value}).then(function(r){
-    $("go").disabled=false;
-    if(r.error)$("err").textContent="Email ou mot de passe incorrect.";
-  }).catch(function(){$("go").disabled=false;$("err").textContent="Connexion impossible. Vérifie ta connexion internet."});
+$("password").onkeydown=e=>{
+ if(e.key==="Enter") $("loginBtn").click();
 };
-$("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
-$("logout").onclick=function(){sb.auth.signOut()};
+$("logout").onclick=()=>db.auth.signOut();
+
+/* CHARGEMENT DES COMMANDES */
+async function loadData(){
+ $("message").textContent="Chargement des commandes...";
+ const {data,error}=await db.from(TABLE).select("*").order("created_at",{ascending:false});
+ if(error){
+  $("message").textContent="Erreur de chargement : "+error.message;
+  return;
+ }
+ allOrders=data||[];
+ render();
+ $("message").textContent="Données actualisées depuis Supabase.";
+}
+function render(){
+ const paid=allOrders.filter(isPaid);
+ const pending=allOrders.filter(o=>!isPaid(o));
+ const total=paid.reduce((s,o)=>s+Number(field(o,["Montant","montant","amount"])||0),0);
+ const pendingTotal=pending.reduce((s,o)=>s+Number(field(o,["Montant","montant","amount"])||0),0);
+
+ $("ordersCount").textContent=allOrders.length;
+ $("paidCount").textContent=paid.length;
+ $("revenue").textContent=money(total);
+ $("cashTotal").textContent=money(total)+" FCFA";
+ $("pendingTotal").textContent=money(pendingTotal)+" FCFA";
+
+ const generated=allOrders.filter(o=>
+  field(o,["cv_url","lien_cv","pdf_url","cv_genere"])
+ ).length;
+ $("cvCount").textContent=generated;
+
+ $("orangeCount").textContent=paid.filter(o=>method(o).includes("orange")).length;
+ $("mtnCount").textContent=paid.filter(o=>method(o).includes("mtn")).length;
+
+ const html=o=>{
+  const name=field(o,["nom","Nom","nom_client"])||"Client";
+  const phone=field(o,["Téléphone","telephone","téléphone","phone"]);
+  const amount=money(field(o,["Montant","montant","amount"]));
+  const status=isPaid(o);
+  const d=dateOf(o);
+  const type=field(o,["type_cv","type","Type de CV"]);
+  return `<li><div><b>${escapeHTML(name)}</b>
+   <small>${escapeHTML(phone)} · ${escapeHTML(type)}<br>
+   ${d?d.toLocaleDateString("fr-FR"):"Date inconnue"}</small></div>
+   <div style="text-align:right"><b>${amount} FCFA</b>
+   <small class="tag ${status?"paid":"wait"}">${status?"Payé":"En attente"}</small></div></li>`;
+ };
+ $("ordersList").innerHTML=allOrders.length?allOrders.map(html).join(""):'<li class="empty">Aucune commande.</li>';
+ $("recent").innerHTML=allOrders.length?allOrders.slice(0,5).map(html).join(""):'<li class="empty">Aucune commande récente.</li>';
+ $("paymentsList").innerHTML=paid.length?paid.map(o=>{
+  return `<li><div><b>${escapeHTML(field(o,["nom","Nom"])||"Client")}</b>
+  <small>${escapeHTML(field(o,["moyen_paiement","Moyen_paiement"])||"Paiement")}</small></div>
+  <b class="green">${money(field(o,["Montant","montant","amount"]))} FCFA</b></li>`;
+ }).join(""):'<li class="empty">Aucun paiement confirmé.</li>';
+ drawChart();
+}
+
+/* COURBE DES VENTES */
+function drawChart(){
+ const days=Number($("period").value);
+ const now=new Date();
+ const values=[];
+ for(let i=days-1;i>=0;i--){
+  const d=new Date(now);
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()-i);
+  const next=new Date(d);
+  next.setDate(next.getDate()+1);
+  const sum=allOrders.filter(o=>{
+   const dt=dateOf(o);
+   return isPaid(o)&&dt&&dt>=d&&dt<next;
+  }).reduce((s,o)=>s+Number(field(o,["Montant","montant","amount"])||0),0);
+  values.push({date:d,value:sum});
+ }
+ const max=Math.max(...values.map(v=>v.value),1000);
+ const x=i=>12+i*(316/Math.max(1,days-1));
+ const y=v=>140-(v/max)*112;
+ const points=values.map((v,i)=>`${x(i)},${y(v.value)}`).join(" ");
+ const area=`12,145 ${points} 328,145`;
+ let labels="";
+ const step=days<=7?1:days<=14?2:5;
+ values.forEach((v,i)=>{
+  if(i%step===0||i===days-1){
+   labels+=`<text x="${x(i)}" y="165" fill="#9aabc5" font-size="9" text-anchor="middle">${v.date.getDate()}/${v.date.getMonth()+1}</text>`;
+  }
+ });
+ $("chart").innerHTML=`
+ <line x1="10" y1="28" x2="330" y2="28" stroke="#20395e"/>
+ <line x1="10" y1="84" x2="330" y2="84" stroke="#20395e"/>
+ <line x1="10" y1="140" x2="330" y2="140" stroke="#20395e"/>
+ <polygon points="${area}" fill="#3984ff" opacity=".12"/>
+ <polyline points="${points}" fill="none" stroke="#3984ff"
+ stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ ${values.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v.value)}" r="2.5" fill="#67a5ff"/>`).join("")}
+ ${labels}`;
+}
+$("period").onchange=drawChart;
+
+checkSession();
 </script>
+</body>
+</html>
