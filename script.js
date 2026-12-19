@@ -1,22 +1,67 @@
-document.getElementById('cvForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  var name = document.getElementById('name').value || 'Votre nom';
-  var job = document.getElementById('job').value || 'Profession';
-  var email = document.getElementById('email').value || '';
-  var phone = document.getElementById('phone').value || '';
-  var education = document.getElementById('education').value || '';
-  var experience = document.getElementById('experience').value || '';
-  var skills = document.getElementById('skills').value || '';
 
-  document.getElementById('cvPreview').innerHTML =
-    '<h2>' + name + '</h2>' +
-    '<p><strong>' + job + '</strong></p>' +
-    '<p>' + email + ' | ' + phone + '</p>' +
-    '<hr><h3>Formation</h3><p>' + education + '</p>' +
-    '<h3>Experience</h3><p>' + experience + '</p>' +
-    '<h3>Competences</h3><p>' + skills + '</p>';
-});
+document.addEventListener('DOMContentLoaded', function () {
 
-document.getElementById('langBtn').addEventListener('click', function() {
-  alert('Version anglaise bientot disponible !');
+  const cvForm = document.getElementById('cvForm');
+  const cvPreview = document.getElementById('cvPreview');
+  const langBtn = document.getElementById('langBtn');
+
+  if (!cvForm || !cvPreview) {
+    console.error('Formulaire CV PRO introuvable.');
+    return;
+  }
+
+  function addSection(container, title, content) {
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+
+    const paragraph = document.createElement('p');
+    paragraph.textContent = content || 'Non renseigné';
+
+    container.appendChild(heading);
+    container.appendChild(paragraph);
+  }
+
+  cvForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const job = document.getElementById('job').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const education = document.getElementById('education').value.trim();
+    const experience = document.getElementById('experience').value.trim();
+    const skills = document.getElementById('skills').value.trim();
+
+    cvPreview.replaceChildren();
+
+    const heading = document.createElement('h2');
+    heading.textContent = name || 'Votre nom';
+    cvPreview.appendChild(heading);
+
+    const profession = document.createElement('p');
+    profession.textContent = job || 'Profession';
+    cvPreview.appendChild(profession);
+
+    const contact = document.createElement('p');
+    contact.textContent = [email, phone].filter(Boolean).join(' | ');
+    cvPreview.appendChild(contact);
+
+    cvPreview.appendChild(document.createElement('hr'));
+
+    addSection(cvPreview, 'Formation', education);
+    addSection(cvPreview, 'Expérience professionnelle', experience);
+    addSection(cvPreview, 'Compétences', skills);
+
+    cvPreview.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      alert('La version anglaise sera disponible prochainement !');
+    });
+  }
+
 });
