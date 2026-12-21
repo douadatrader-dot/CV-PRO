@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -48,6 +47,9 @@ select{background:#19345d;color:white;border:1px solid var(--line);
  white-space:nowrap;height:max-content}
 .paid{background:#123d32;color:#4ee0a4}
 .wait{background:#493716;color:#ffd17c}
+.confirm{display:block;margin:8px 0 0 auto;background:var(--green);color:#04281c;
+ border:0;border-radius:8px;padding:9px 11px;font-weight:bold;font-size:12px}
+.confirm:disabled{opacity:.6}
 .error{color:#ff8888;font-size:13px;margin:10px 0}
 .empty{color:var(--mut);text-align:center;padding:22px 5px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:8;
@@ -308,6 +310,22 @@ $("password").onkeydown=e=>{
 };
 $("logout").onclick=()=>db.auth.signOut();
 
+/* CONFIRMATION D'UN PAIEMENT */
+document.addEventListener("click",async e=>{
+ const b=e.target.closest(".confirm");
+ if(!b) return;
+ b.disabled=true;
+ b.textContent="Confirmation...";
+ const {data,error}=await db.from(TABLE).update({statut:"Payé"}).eq("id",b.dataset.id).select();
+ if(error||!data||!data.length){
+  alert("Confirmation impossible. Vérifie que la commande SQL a bien été exécutée dans Supabase.");
+  b.disabled=false;
+  b.textContent="Confirmer le paiement";
+  return;
+ }
+ loadData();
+});
+
 /* CHARGEMENT DES COMMANDES */
 async function loadData(){
  $("message").textContent="Chargement des commandes...";
@@ -347,11 +365,14 @@ function render(){
   const status=isPaid(o);
   const d=dateOf(o);
   const type=field(o,["type_cv","type","Type de CV"]);
+  const ref=field(o,["reference","Reference","référence"]);
+  const refLine=ref?`<br>Réf : ${escapeHTML(ref)} · ${escapeHTML(field(o,["moyen_paiement","Moyen_paiement"]))}`:"";
+  const confirmBtn=status?"":`<button class="confirm" data-id="${escapeHTML(o.id)}">Confirmer le paiement</button>`;
   return `<li><div><b>${escapeHTML(name)}</b>
-   <small>${escapeHTML(phone)} · ${escapeHTML(type)}<br>
+   <small>${escapeHTML(phone)} · ${escapeHTML(type)}${refLine}<br>
    ${d?d.toLocaleDateString("fr-FR"):"Date inconnue"}</small></div>
    <div style="text-align:right"><b>${amount} FCFA</b>
-   <small class="tag ${status?"paid":"wait"}">${status?"Payé":"En attente"}</small></div></li>`;
+   <small class="tag ${status?"paid":"wait"}">${status?"Payé":"En attente"}</small>${confirmBtn}</div></li>`;
  };
  $("ordersList").innerHTML=allOrders.length?allOrders.map(html).join(""):'<li class="empty">Aucune commande.</li>';
  $("recent").innerHTML=allOrders.length?allOrders.slice(0,5).map(html).join(""):'<li class="empty">Aucune commande récente.</li>';
