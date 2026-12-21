@@ -5,8 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CV PRO - Creez votre CV</title>
 <link rel="stylesheet" href="style.css">
+<style>
+#printBtn:disabled{opacity:.5;cursor:not-allowed}
+@media print{
+  body.nopay *{display:none!important}
+  body.nopay::before{content:"Paiement requis pour imprimer ce CV.";display:block;padding:40px;font-size:20px}
+}
+</style>
 </head>
-<body>
+<body class="nopay">
 <header>
 <div class="logo">CV<span>PRO</span></div>
 <button id="langBtn">English</button>
@@ -44,7 +51,7 @@
 <h2>Votre nom apparaitra ici</h2>
 <p>Votre CV sera affiche ici</p>
 </div>
-<button onclick="window.print()">Imprimer mon CV</button>
+<button id="printBtn" disabled onclick="window.print()">Imprimer mon CV (apres paiement confirme)</button>
 </div>
 </section>
 </main>
