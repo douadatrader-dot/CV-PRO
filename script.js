@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ====== À REMPLIR ====== */
-  const PRICE = 1500;            // prix d'un CV en FCFA
-  const PAY_OM = '697418409';             // votre numéro Orange Money (ex : 655123456)
-  const PAY_MTN = '651966259';            // votre numéro MTN MoMo (ex : 677123456)
-  const ADMIN_WHATSAPP = '697418409';     // votre numéro WhatsApp (ex : 655123456)
+  const PRICE = 1500;
+  const PAY_OM = '697418409';
+  const PAY_MTN = '651966259';
+  const ADMIN_WHATSAPP = '697418409';
   /* ======================= */
 
   const SUPABASE_URL = 'https://pmhivtdkfentpylpwnyr.supabase.co';
@@ -13,10 +13,34 @@ document.addEventListener('DOMContentLoaded', function () {
   const cvForm = document.getElementById('cvForm');
   const cvPreview = document.getElementById('cvPreview');
   const langBtn = document.getElementById('langBtn');
+  const printBtn = document.getElementById('printBtn');
 
   if (!cvForm || !cvPreview) {
     console.error('Formulaire CV PRO introuvable.');
     return;
+  }
+
+  function unlockPrint() {
+    document.body.classList.remove('nopay');
+    if (printBtn) {
+      printBtn.disabled = false;
+      printBtn.textContent = 'Imprimer mon CV';
+    }
+  }
+
+  async function checkPayment(reference, phone) {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/verifier_paiement', {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_reference: reference, p_telephone: phone })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const statut = String(await res.json() || '').toLowerCase();
+    return ['payé', 'paye', 'paid', 'confirmé', 'confirme'].includes(statut);
   }
 
   function addSection(container, title, content) {
@@ -95,8 +119,31 @@ document.addEventListener('DOMContentLoaded', function () {
           })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        msg.textContent = '✅ Commande reçue. Vous recevrez votre CV sur WhatsApp après vérification du paiement.';
+        msg.textContent = '✅ Commande reçue. Paiement en cours de vérification : le bouton « Imprimer mon CV » s’activera dès la confirmation.';
         ref.disabled = true; sel.disabled = true;
+
+        const check = el('button', 'Vérifier mon paiement', { width: '100%', padding: '12px', marginTop: '10px', cursor: 'pointer' });
+        check.type = 'button';
+        box.appendChild(check);
+
+        let timer = null;
+        async function verify(manual) {
+          try {
+            if (await checkPayment(reference, d.phone)) {
+              clearInterval(timer);
+              unlockPrint();
+              check.remove();
+              msg.textContent = '✅ Paiement confirmé. Vous pouvez maintenant imprimer ou enregistrer votre CV en PDF.';
+            } else if (manual) {
+              msg.textContent = 'Paiement pas encore confirmé. Réessayez dans quelques minutes.';
+            }
+          } catch (err) {
+            if (manual) msg.textContent = 'Vérification impossible. Vérifiez votre connexion.';
+          }
+        }
+        check.addEventListener('click', function () { verify(true); });
+        timer = setInterval(function () { verify(false); }, 15000);
+
         if (ADMIN_WHATSAPP) {
           const num = ADMIN_WHATSAPP.replace(/\D/g, '').replace(/^237/, '');
           const a = el('a', 'Prévenir sur WhatsApp', { display: 'block', marginTop: '10px' });
